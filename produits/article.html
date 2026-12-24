@@ -32,8 +32,11 @@
     <nav class="fil" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <a id="a-cat" href="../index.html#catalogue">Catalogue</a> <span aria-hidden="true">/</span> <span id="a-fil"></span></nav>
     <div id="a-absent" hidden>
       <h1>Cet article n'est pas disponible en ligne</h1>
-      <p class="fiche-desc">Il a peut-être été vendu. Écrivez-nous : nous vous dirons ce qui est disponible.</p>
-      <div class="fiche-actions"><a class="btn" href="../index.html#catalogue">Voir le catalogue</a></div>
+      <p class="fiche-desc">Il a peut-être été vendu. Écrivez-nous&nbsp;: nous vous dirons ce qui est disponible.</p>
+      <div class="fiche-actions">
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20">Écrire sur WhatsApp</a>
+        <a class="btn btn-trait" href="../index.html#catalogue">Voir le catalogue</a>
+      </div>
     </div>
     <div class="fiche" id="a-fiche" hidden>
       <div class="fiche-photo"><img id="a-photo" alt="" width="900" height="1125"></div>
@@ -90,6 +93,7 @@ addEventListener('pageshow', () => {
     $('a-prix').href = 'https://wa.me/213559809072?text=' + encodeURIComponent('Bonjour Maison 2K, cet article est-il disponible, et à quel prix ? ' + n);
     $('ajout').dataset.cle = [p.cat, p.marque, p.nom].join('|');
     $('a-fiche').hidden = false; $('a-absent').hidden = true;
+    document.dispatchEvent(new Event('article'));
   }
   const connu = Nouveautes.lire().find(p => p.distant === id);
   if (connu) montrer(connu);
@@ -103,15 +107,19 @@ addEventListener('pageshow', () => {
 (function () {
   const CLE = 'maison2k-panier', b = document.getElementById('ajout'), nb = document.getElementById('panier-nb');
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
-  const compter = () => { const n = lire().reduce((s, i) => s + i.q, 0); nb.textContent = n; nb.hidden = !n; };
+  let dedans = false;
+  const afficher = l => {
+    const n = l.reduce((s, i) => s + i.q, 0); nb.textContent = n; nb.hidden = !n;
+    dedans = l.some(i => i.cle === b.dataset.cle); b.textContent = dedans ? 'Voir ma sélection' : 'Ajouter à ma sélection';
+  };
   b.addEventListener('click', () => {
-    if (b.dataset.fait) { location.href = '../index.html#panier'; return; }
-    const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
-    if (!it) l.push({ cle: b.dataset.cle, q: 1 });
+    if (dedans) { location.href = '../index.html#panier'; return; }
+    const l = lire(); l.push({ cle: b.dataset.cle, q: 1 });
     try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
-    compter(); b.dataset.fait = 1; b.textContent = 'Voir ma sélection';
+    afficher(l);
   });
-  addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter à ma sélection'; });
+  addEventListener('pageshow', () => afficher(lire()));
+  document.addEventListener('article', () => afficher(lire()));   // article venu du CRM : connu après l'ouverture de la page
 })();
 </script>
 </body>

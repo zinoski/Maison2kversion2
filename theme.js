@@ -1,3 +1,4 @@
+// Commun à toutes les pages : la version claire ou sombre, puis les réactions des boutons (en bas).
 // Version claire ou sombre : suit le réglage du téléphone, puis le choix du visiteur (gardé dans son navigateur).
 // Se charge dans l'en-tête de chaque page, avant l'affichage : la page s'ouvre tout de suite dans la bonne version.
 // Les couleurs sont dans style.css (partie « Version claire »).
@@ -37,3 +38,18 @@
   addEventListener('storage', e => { if (e.key === CLE || e.key === null) { choix = lire(); appliquer(); } });   // changé dans un autre onglet
   addEventListener('pageshow', e => { if (e.persisted) { choix = lire(); appliquer(); } });   // page retrouvée avec le bouton Retour
 })();
+
+// Boutons
+document.addEventListener('DOMContentLoaded', () => {
+  // Safari sur iPhone n'affiche l'enfoncement d'un bouton (:active) que si la page écoute le doigt
+  document.body.addEventListener('touchstart', () => {}, { passive: true });
+
+  // Bouton WhatsApp flottant (téléphones et tablettes) : il s'efface là où un bouton équivalent est déjà à l'écran
+  const wa = document.querySelector('.wa-float'), vus = new Set();
+  if (!wa || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target));
+    wa.classList.toggle('efface', vus.size > 0);
+  }, { rootMargin: `-${document.querySelector('.header').offsetHeight}px 0px -16px` });   // caché derrière l'en-tête = pas à l'écran
+  document.querySelectorAll('.hero-actions, .marques-phares, #catalogue .outils, #produits, main .btn[href*="wa.me"]').forEach(el => io.observe(el));
+});

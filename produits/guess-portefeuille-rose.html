@@ -86,15 +86,19 @@ addEventListener('pageshow', () => {
 (function () {
   const CLE = 'maison2k-panier', b = document.getElementById('ajout'), nb = document.getElementById('panier-nb');
   const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
-  const compter = () => { const n = lire().reduce((s, i) => s + i.q, 0); nb.textContent = n; nb.hidden = !n; };
+  let dedans = false;
+  const afficher = l => {
+    const n = l.reduce((s, i) => s + i.q, 0); nb.textContent = n; nb.hidden = !n;
+    dedans = l.some(i => i.cle === b.dataset.cle); b.textContent = dedans ? 'Voir ma sélection' : 'Ajouter à ma sélection';
+  };
   b.addEventListener('click', () => {
-    if (b.dataset.fait) { location.href = '../index.html#panier'; return; }
-    const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
-    if (!it) l.push({ cle: b.dataset.cle, q: 1 });
+    if (dedans) { location.href = '../index.html#panier'; return; }
+    const l = lire(); l.push({ cle: b.dataset.cle, q: 1 });
     try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
-    compter(); b.dataset.fait = 1; b.textContent = 'Voir ma sélection';
+    afficher(l);
   });
-  addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter à ma sélection'; });
+  addEventListener('pageshow', () => afficher(lire()));
+  document.addEventListener('article', () => afficher(lire()));   // article venu du CRM : connu après l'ouverture de la page
 })();
 </script>
 </body>
