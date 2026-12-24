@@ -99,8 +99,30 @@
 
   <main>
 
-    <!-- 1. Premier écran : le texte et les boutons, puis les catégories -->
+    <!-- 1. Premier écran : la vitrine de nuit, puis le texte et les boutons -->
     <section class="hero">
+      <div class="niches" id="niches">
+        <a class="niche" href="#catalogue" data-filtre="parfums" style="--i:0">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:38%"></span><img class="niche-objet" data-suite="parfum-3d" src="images/parfum-3d/60.webp" alt="Parfums : flacon de parfum, visuel sans marque" width="704" height="880" style="--h:71%;--cx:0.501;--bas:0.897" fetchpriority="high" decoding="sync"></span>
+          <span class="niche-nom">Parfums <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="montres" style="--i:1">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:24%"></span><img class="niche-objet" data-suite="montre-3d" src="images/montre-3d/45.webp" alt="Montres : montre à bracelet en cuir, visuel sans marque" width="1056" height="1320" style="--h:71.3%;--cx:0.511;--bas:0.873" decoding="sync"></span>
+          <span class="niche-nom">Montres <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="lunettes" style="--i:2">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:50%"></span><img class="niche-objet" data-suite="lunettes-3d" src="images/lunettes-3d/60.webp" alt="Lunettes : lunettes de soleil, visuel sans marque" width="704" height="880" style="--h:86.0%;--lmax:140cqw;--cx:0.596;--bas:0.623" decoding="sync"></span>
+          <span class="niche-nom">Lunettes <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="sacs" style="--i:3">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:64%"></span><img class="niche-objet" data-suite="sac-3d" src="images/sac-3d/12.webp" alt="Sacs : sac à main en cuir rouge sombre, visuel sans marque" width="704" height="880" style="--h:78%;--lmax:134cqw;--cx:0.507;--bas:0.806" decoding="sync"></span>
+          <span class="niche-nom">Sacs <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="bijoux" style="--i:4">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:44%"></span><img class="niche-objet" data-suite="bijoux-3d" src="images/bijoux-3d/45.webp" alt="Bijoux : colliers et bague sur un présentoir, visuel sans marque" width="704" height="880" style="--h:83.6%;--lmax:123cqw;--cx:0.511;--bas:0.78" decoding="sync"></span>
+          <span class="niche-nom">Bijoux <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
       <div class="hero-texte">
         <div>
           <p class="statut" id="statut">Sam.–jeu. 10 h–22 h, ven. 17 h–23 h</p>
@@ -110,20 +132,12 @@
           <p class="hero-sous">Demandez la disponibilité et le prix d'un article sur WhatsApp, ou passez directement à la boutique.</p>
           <div class="hero-actions">
           <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Écrire sur WhatsApp</a>
-          <a class="lien-fleche" href="#catalogue">Voir le catalogue</a>
+          <a class="lien-fleche" href="#catalogue">Voir le catalogue <span aria-hidden="true">→</span></a>
         </div>
         </div>
+        <!-- Chiffres relevés le 02/12/2026 : à mettre à jour de temps en temps -->
+        <p class="preuves"><a href="https://maps.app.goo.gl/a755jF4EfYr2WBb49" target="_blank" rel="noopener">Noté 5,0 sur Google (24 avis)</a><a href="https://www.instagram.com/maison__2k/" target="_blank" rel="noopener">3 000 abonnés sur Instagram</a></p>
       </div>
-      <!-- Catégories, avec les photos du catalogue -->
-      <div class="categories">
-        <a class="cat" href="#catalogue" data-filtre="parfums"><span class="cat-photo"><img src="images/parfums/chanel-n5-eau-de-parfum.webp" alt="Flacon de parfum Chanel N°5" width="900" height="1200" style="--p:50% 66%"></span><span class="cat-nom">Parfums</span></a>
-        <a class="cat" href="#catalogue" data-filtre="montres"><span class="cat-photo"><img src="images/montres/michael-kors-chrono-dore.webp" alt="Montre chronographe dorée" width="900" height="1200" style="--p:50% 55%"></span><span class="cat-nom">Montres</span></a>
-        <a class="cat" href="#catalogue" data-filtre="bijoux"><span class="cat-photo"><img src="images/categorie-bijoux.webp" alt="Chaînes dorées dans leur coffret, à la boutique" width="740" height="740" style="--p:50% 50%"></span><span class="cat-nom">Bijoux</span></a>
-        <a class="cat large pleine" href="#catalogue" data-filtre="lunettes"><span class="cat-photo"><img src="images/lunettes/cartier-ovale-ambre.webp" alt="Lunettes ovales à verres ambre" width="900" height="1200" style="--p:50% 64%"></span><span class="cat-nom">Lunettes</span></a>
-        <a class="cat large" href="#catalogue" data-filtre="sacs"><span class="cat-photo"><img src="images/sacs/ysl-pochette-rouge.webp" alt="Sac à rabat rouge à pampille" width="900" height="1200" style="--p:50% 64%"></span><span class="cat-nom">Sacs</span></a>
-      </div>
-      <!-- Chiffres relevés le 02/12/2026 : à mettre à jour de temps en temps -->
-      <p class="preuves"><a href="https://maps.app.goo.gl/a755jF4EfYr2WBb49" target="_blank" rel="noopener">Noté 5,0 sur Google (24 avis)</a><a href="https://www.instagram.com/maison__2k/" target="_blank" rel="noopener">3 000 abonnés sur Instagram</a></p>
     </section>
 
     <!-- 2. Marques phares : seulement des marques qui ont au moins un article avec photo ; chaque nom filtre le catalogue -->
@@ -300,7 +314,7 @@
     <ul class="panier-liste" id="panier-liste"></ul>
     <div class="panier-vide" id="panier-vide">
       <p>Votre sélection est vide.</p>
-      <a href="#catalogue" class="panier-retour" id="panier-retour">Voir le catalogue</a>
+      <a href="#catalogue" class="panier-retour" id="panier-retour">Voir le catalogue <span aria-hidden="true">→</span></a>
     </div>
     <div class="panier-pied" id="panier-pied">
       <p class="panier-total" id="panier-ligne-total"><span>Total</span><b id="panier-total"></b></p>
@@ -781,7 +795,7 @@ function nombres() {
   });
 }
 nombres();
-document.querySelectorAll('.tuile, .puce, .cat').forEach(t => t.addEventListener('click', e => {
+document.querySelectorAll('.tuile, .puce, .niche').forEach(t => t.addEventListener('click', e => {
   e.preventDefault();
   filtrer(t.dataset.filtre);
   document.getElementById('catalogue').scrollIntoView();
@@ -854,6 +868,67 @@ document.getElementById('guides-plus').addEventListener('click', e => {
 document.getElementById('annee').textContent = new Date().getFullYear();
 chargerPhotos(document);
 </script>
-
+<script>
+// Vitrine de nuit : les cinq objets se tournent vers la souris (ordinateur) ou au fil du défilement (téléphone).
+// Chaque objet est une suite de vues Blender ; la vue centrale est une image normale, visible même sans JavaScript.
+// Les autres vues ne se chargent qu'après la page, jamais avec « moins d'animations » ou l'économiseur de données.
+(() => {
+  const zone = document.getElementById('niches');
+  if (!zone || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  const petit = matchMedia('(max-width: 860px)').matches;
+  const SUITES = { 'parfum-3d': [60, 1.5], 'montre-3d': [45, 2], 'lunettes-3d': [60, 1.5], 'bijoux-3d': [45, 2], 'sac-3d': [12, 3] };   // vue centrale, degrés par vue
+  const MAX = petit ? 24 : 36, PAS = petit ? 6 : 3;   // amplitude, et écart entre deux vues chargées, en degrés
+  const objets = [...zone.querySelectorAll('.niche-objet')].map(img => {
+    const [centre, deg] = SUITES[img.dataset.suite], saut = Math.round(PAS / deg), n = Math.round(MAX / PAS);
+    const c = document.createElement('canvas'); c.width = img.width = img.getAttribute('width'); c.height = img.getAttribute('height');
+    c.className = 'niche-objet'; c.style.cssText = img.style.cssText; c.setAttribute('aria-hidden', 'true');
+    return { img, c, x: c.getContext('2d'), n, centre, saut, vues: [], pret: 0, dernier: '',
+      charger() {
+        for (let k = -n; k <= n; k++) {
+          const src = 'images/' + img.dataset.suite + '/' + String(centre + k * saut).padStart(2, '0') + '.webp';
+          const essai = reste => {   // réseau faible : une vue perdue est redemandée, sinon l'objet resterait fixe
+            const im = new Image(); im.src = src;
+            im.decode().then(() => { this.vues[k + n] = im; if (++this.pret === 2 * n + 1) { this.dessiner(0); img.after(c); img.style.visibility = 'hidden'; reveiller(); } },
+              () => { if (reste) setTimeout(() => essai(reste - 1), 1500); });
+          };
+          essai(3);
+        }
+      },
+      dessiner(a) {   // a de -1 à 1 ; fondu exact entre les deux vues voisines
+        const t = (a + 1) * n, i = Math.min(2 * n - 1, Math.floor(t)), f = Math.round((t - i) * 24) / 24, cle = i + ':' + f;
+        if (cle === this.dernier) return; this.dernier = cle;
+        const { x } = this; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, c.width, c.height);
+        x.globalCompositeOperation = 'lighter';
+        x.globalAlpha = 1 - f; x.drawImage(this.vues[i], 0, 0, c.width, c.height);
+        x.globalAlpha = f; x.drawImage(this.vues[i + 1], 0, 0, c.width, c.height); x.globalAlpha = 1;
+      } };
+  });
+  const cible = objets.map(() => 0), cur = objets.map(() => 0);
+  let tourne = false;
+  const boucle = () => {
+    let bouge = false;
+    objets.forEach((o, k) => {
+      const d = cible[k] - cur[k];
+      if (Math.abs(d) > .002) { cur[k] += d * .09; bouge = true; } else cur[k] = cible[k];
+      if (o.pret === 2 * o.n + 1) o.dessiner(cur[k]);
+    });
+    tourne = bouge; if (bouge) requestAnimationFrame(boucle);   // au repos, plus aucun calcul
+  };
+  const reveiller = () => { if (!tourne) { tourne = true; requestAnimationFrame(boucle); } };
+  const borne = v => Math.max(-1, Math.min(1, v));
+  if (petit) addEventListener('scroll', () => {
+    const a = borne(scrollY / (zone.offsetHeight * .8)); cible.fill(a); reveiller();
+  }, { passive: true });
+  else {
+    zone.addEventListener('pointermove', e => {
+      objets.forEach((o, k) => { const b = zone.children[k].getBoundingClientRect(); cible[k] = borne((e.clientX - (b.left + b.width / 2)) / (b.width * 1.1)); });
+      reveiller();
+    });
+    zone.addEventListener('pointerleave', () => { cible.fill(0); reveiller(); });
+  }
+  const charger = () => objets.forEach(o => o.charger());
+  if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
+})();
+</script>
 </body>
 </html>
