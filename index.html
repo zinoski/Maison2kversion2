@@ -71,16 +71,16 @@
   </script>
   <meta name="geo.region" content="DZ-16">
   <meta name="geo.placename" content="Hydra, Alger">
-  <meta name="theme-color" content="#F3EFE7">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="images/logo-vertical-rouge.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="creme.css">
 </head>
 <body>
 
   <header class="header" id="entete">
     <a href="#" class="logo" aria-label="Maison 2K, accueil">
-      <img src="images/logo-horizontal-rouge-640.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
+      <img class="si-sombre" src="images/logo-horizontal-alabastre.webp" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56"><img class="si-clair" src="images/logo-horizontal-rouge.webp" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#catalogue">Catalogue</a>
@@ -89,6 +89,7 @@
       <a href="#faq">Questions</a>
       <a href="#contact">Nous trouver</a>
     </nav>
+    <button type="button" class="theme-btn" aria-label="Version claire ou sombre"><svg class="si-sombre" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="si-clair" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg></button>
     <button type="button" class="panier-btn" id="panier-btn" aria-haspopup="dialog" aria-controls="panier" aria-label="Ma sélection, vide">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
       <span class="panier-nb" id="panier-nb" hidden>0</span>
@@ -119,7 +120,7 @@
           <span class="niche-nom">Sacs <span aria-hidden="true">→</span></span>
         </a>
         <a class="niche" href="#catalogue" data-filtre="bijoux" style="--i:4">
-          <span class="niche-vue"><span class="niche-ombre" style="--ombre:44%"></span><img class="niche-objet" data-suite="bijoux-3d" src="images/bijoux-3d/45.webp" alt="Bijoux : colliers et bague sur un présentoir, visuel sans marque" width="704" height="880" style="--h:83.6%;--lmax:123cqw;--cx:0.511;--bas:0.78" decoding="sync"></span>
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:44%"></span><picture><source data-clair srcset="images/bijoux-3d-clair/45.webp" media="(prefers-color-scheme: light)"><img class="niche-objet" data-clair data-suite="bijoux-3d" src="images/bijoux-3d/45.webp" alt="Bijoux : colliers et bague sur un présentoir, visuel sans marque" width="704" height="880" style="--h:83.6%;--lmax:123cqw;--cx:0.511;--bas:0.78" decoding="sync"></picture></span>
           <span class="niche-nom">Bijoux <span aria-hidden="true">→</span></span>
         </a>
       </div>
@@ -327,7 +328,7 @@
 
   <footer class="footer">
     <div class="k2 k2-pied" aria-hidden="true"></div>
-    <a href="#" class="footer-logo" aria-label="Maison 2K, haut de page"><img src="images/logo-horizontal-rouge-640.png" alt="Maison 2K" width="152" height="56"></a>
+    <a href="#" class="footer-logo" aria-label="Maison 2K, haut de page"><img class="si-sombre" src="images/logo-horizontal-alabastre.webp" alt="Maison 2K" width="152" height="56"><img class="si-clair" src="images/logo-horizontal-rouge.webp" alt="Maison 2K" width="152" height="56"></a>
     <div class="footer-in">
       <span>© <span id="annee"></span> Maison 2K · Hydra, Alger</span>
       <span>Site réalisé par <a href="https://3ddour.net" target="_blank" rel="noopener">3D DOUR</a></span>
@@ -882,13 +883,23 @@ chargerPhotos(document);
     const [centre, deg] = SUITES[img.dataset.suite], saut = Math.round(PAS / deg), n = Math.round(MAX / PAS);
     const c = document.createElement('canvas'); c.width = img.width = img.getAttribute('width'); c.height = img.getAttribute('height');
     c.className = 'niche-objet'; c.style.cssText = img.style.cssText; c.setAttribute('aria-hidden', 'true');
-    return { img, c, x: c.getContext('2d'), n, centre, saut, vues: [], pret: 0, dernier: '',
+    return { img, c, x: c.getContext('2d'), n, centre, saut, vues: [], dernier: '',
       charger() {
+        // l'or des bijoux est éclairé pour le fond de chaque version : deux dossiers de vues
+        const dossier = 'images/' + img.dataset.suite + ('clair' in img.dataset && document.documentElement.dataset.theme === 'clair' ? '-clair/' : '/'), vues = [];
+        let pret = 0;
+        this.demande = vues;
         for (let k = -n; k <= n; k++) {
-          const src = 'images/' + img.dataset.suite + '/' + String(centre + k * saut).padStart(2, '0') + '.webp';
+          const src = dossier + String(centre + k * saut).padStart(2, '0') + '.webp';
           const essai = reste => {   // réseau faible : une vue perdue est redemandée, sinon l'objet resterait fixe
             const im = new Image(); im.src = src;
-            im.decode().then(() => { this.vues[k + n] = im; if (++this.pret === 2 * n + 1) { this.dessiner(0); img.after(c); img.style.visibility = 'hidden'; reveiller(); } },
+            im.decode().then(() => {
+                vues[k + n] = im;
+                if (++pret < 2 * n + 1 || this.demande !== vues) return;   // incomplet, ou la version a encore changé
+                this.vues = vues; this.dernier = '';
+                if (!c.isConnected) { this.dessiner(0); (img.closest('picture') || img).after(c); img.style.visibility = 'hidden'; }
+                reveiller();
+              },
               () => { if (reste) setTimeout(() => essai(reste - 1), 1500); });
           };
           essai(3);
@@ -910,7 +921,7 @@ chargerPhotos(document);
     objets.forEach((o, k) => {
       const d = cible[k] - cur[k];
       if (Math.abs(d) > .002) { cur[k] += d * .09; bouge = true; } else cur[k] = cible[k];
-      if (o.pret === 2 * o.n + 1) o.dessiner(cur[k]);
+      if (o.vues.length) o.dessiner(cur[k]);
     });
     tourne = bouge; if (bouge) requestAnimationFrame(boucle);   // au repos, plus aucun calcul
   };
@@ -928,6 +939,7 @@ chargerPhotos(document);
   }
   const charger = () => objets.forEach(o => o.charger());
   if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
+  document.addEventListener('theme', () => objets.forEach(o => { if ('clair' in o.img.dataset) o.charger(); }));
 })();
 </script>
 </body>

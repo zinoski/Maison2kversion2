@@ -416,9 +416,9 @@ p{max-width:65ch}
    Panier (tiroir à droite) : sélection envoyée en un message WhatsApp
    ====================================================================== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.panier-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:auto;padding:0;background:transparent;color:var(--texte);border:1px solid var(--trait-fort);cursor:pointer;transition:border-color .15s var(--sortie),color .15s var(--sortie)}
+.panier-btn,.theme-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:auto;padding:0;background:transparent;color:var(--texte);border:1px solid var(--trait-fort);cursor:pointer;transition:border-color .15s var(--sortie),color .15s var(--sortie)}
 .panier-btn:hover{border-color:var(--filet);color:var(--accent-texte)}
-.panier-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.panier-btn svg,.theme-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .panier-nb{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .panier-nb[hidden]{display:none}
 .panier-nb.bump{animation:panier-bump .35s var(--sortie)}
@@ -545,9 +545,9 @@ html.panier-ouvert{overflow:hidden}
    ===================================================== */
 /* une icône à gauche pèse moins qu'un texte : on resserre son côté pour que l'ensemble paraisse centré */
 .btn:not(.panier-envoyer):has(>svg:first-child){padding-left:22px}
-.genres button,.panier-btn,.panier-fermer,.panier-qte button,.menu-btn{transition:background-color .15s var(--sortie),color .15s var(--sortie),border-color .15s var(--sortie),transform .1s var(--sortie)}
+.genres button,.panier-btn,.theme-btn,.panier-fermer,.panier-qte button,.menu-btn{transition:background-color .15s var(--sortie),color .15s var(--sortie),border-color .15s var(--sortie),transform .1s var(--sortie)}
 /* appui : léger enfoncement, plus discret sur les boutons larges */
-.genres button:active,.panier-btn:active,.panier-fermer:active,.panier-qte button:active,.menu-btn:active{transform:scale(.96)}
+.genres button:active,.panier-btn:active,.theme-btn:active,.panier-fermer:active,.panier-qte button:active,.menu-btn:active{transform:scale(.96)}
 
 /* ---------- Taille diamant ---------- */
 .btn,.produit-ajout,.marques-phares a{--diamant:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
@@ -578,3 +578,77 @@ html.panier-ouvert{overflow:hidden}
 .hero-actions .js-wa,.fiche-actions .btn[href*="wa.me"]{animation:eclat 4.5s 1.5s 3 var(--sortie)}
 @media (max-width:600px){.produit-ajout{gap:6px;padding:0 6px 5px;font-size:.88rem}}
 @media (max-width:860px){.fiche-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8px}.fiche-avis:not([hidden])+.fiche-actions{grid-template-columns:1fr}}
+
+/* ======================================================================
+   Deux versions, claire et sombre (voir theme.js)
+   ====================================================================== */
+/* Le bouton montre la version qu'il va donner : un soleil sur le noir, une lune sur l'ivoire */
+.theme-btn{margin-left:0}
+.theme-btn + .panier-btn{margin-left:-20px} /* 12 px entre les deux icônes, 32 px ailleurs */
+html:not([data-theme]) .theme-btn{display:none} /* sans JavaScript */
+@media (hover:hover){.theme-btn:hover{border-color:var(--filet);color:var(--accent-texte)}} /* au doigt, le contour resterait rouge après l'appui */
+:root:not([data-theme="clair"]) .si-clair,[data-theme="clair"] .si-sombre{display:none}
+@media (min-width:861px) and (max-width:1180px){
+  .header{gap:20px}
+  .theme-btn + .panier-btn{margin-left:-8px}
+  .nav a{padding-inline:9px}
+  .nav a::after{left:9px;right:9px}
+}
+@media (min-width:861px) and (max-width:960px){
+  .header{gap:16px}
+  .theme-btn + .panier-btn{margin-left:-4px}
+  .logo img{height:64px} /* 174 px de large */
+  .header.defile .logo img{height:56px}
+}
+@media (max-width:860px){
+  .theme-btn{margin-left:auto}
+  .header .theme-btn + .panier-btn{margin-left:0}
+}
+@media (max-width:350px){
+  .logo img,.header.defile .logo img{height:48px} /* 131 px de large : le minimum de la charte */
+  .header .panier-btn,.theme-btn,.menu-btn{width:40px;height:40px}
+}
+
+/* ---------- Version claire : le même site, seules les couleurs changent ----------
+   Le noir devient ivoire, les gris foncés deviennent champagne ou pierre, le texte devient brun. Le rouge de la charte ne bouge pas.
+   Règle : ici, que des couleurs. Toute mise en page se règle plus haut, pour que les deux versions restent identiques.
+   :where() laisse à chaque règle le poids qu'elle a dans la version sombre. */
+:root:where([data-theme="clair"]){
+  --ivoire:#F3EFE7;--champagne:#E8DDCA;--pierre:#D7D1C5;--brun:#3A2F29;
+  --surface:var(--ivoire);
+  --surface-2:var(--champagne);
+  --surface-ph:var(--pierre);
+  --accent-texte:var(--rouge);   /* survols */
+  --filet:var(--rouge);
+  --lien:var(--brun);
+  --texte:var(--brun);
+  --texte-2:rgba(58,47,41,.86);
+  --texte-3:rgba(58,47,41,.78);
+  --trait:rgba(58,47,41,.16);
+  --trait-fort:rgba(58,47,41,.36);
+}
+html:where([data-theme="clair"]){color-scheme:light}
+:where([data-theme="clair"]) :focus-visible{outline-color:var(--rouge)}
+:where([data-theme="clair"]) .btn:not(.btn-trait):focus-visible,:where([data-theme="clair"]) .marques-phares a:focus-visible,:where([data-theme="clair"]) .produit-ajout.fait:focus-visible{outline-color:var(--alabastre)}   /* sur fond rouge */
+:where([data-theme="clair"]) .header{background:var(--surface)}   /* opaque : une transparence laisserait voir les boutons rouges dessous */
+:where([data-theme="clair"]) .footer{background:var(--pierre);color:var(--texte-2)}
+:where([data-theme="clair"]) .footer a{color:var(--brun)}
+:where([data-theme="clair"]) .footer a:hover{color:var(--rouge)}
+:where([data-theme="clair"]) .k2-pied{color:rgba(58,47,41,.16)}
+/* vitrines : la même niche, en ivoire */
+:where([data-theme="clair"]) .niche-vue{background-color:#DDD2BF;background-image:url("images/niche-claire.webp")}
+:where([data-theme="clair"]) .niche-vue::after{background:#8F816B}   /* la lumière qui s'allume, puis l'ombre des niches voisines au survol */
+:where([data-theme="clair"]) .niche-objet{filter:none}
+:where([data-theme="clair"]) .niche-ombre{background-image:radial-gradient(closest-side,rgba(58,47,41,.5),transparent)}
+/* boutons */
+:where([data-theme="clair"]) .btn.btn-trait{background:var(--pierre);color:var(--brun)}
+:where([data-theme="clair"]) .marques .btn-trait{background:var(--ivoire)}
+:where([data-theme="clair"]) .btn.btn-trait:active{background:#C6BEAF;color:var(--brun)}
+@media (hover:hover){:where([data-theme="clair"]) .btn.btn-trait:hover{background:#C6BEAF;color:var(--brun)}}
+:where([data-theme="clair"]) .produit-ajout:not(.fait){--bas:#EFE5D3;--tranche:#A8946F}
+:where([data-theme="clair"]) .fiche-actions .btn[href*="wa.me"]{--haut:#b01d1d;--bas:#7d1212;--tranche:#3d0707;--reflet:rgba(255,255,255,.38);color:#fff}   /* blanc sur noir dans la version sombre : le bouton le plus visible reste le plus visible */
+/* divers */
+:where([data-theme="clair"]) .statut .ouvert::before{background:#2E7D46}
+:where([data-theme="clair"]) .guides,:where([data-theme="clair"]) .guides h2{color:var(--texte)}
+:where([data-theme="clair"]) .map iframe{filter:none}
+:where([data-theme="clair"]) .panier::backdrop{background:rgba(58,47,41,.45)}
