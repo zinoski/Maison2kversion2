@@ -1,0 +1,580 @@
+/* ======================================================================
+   Maison 2K — charte graphique officielle (Branbook 2025)
+   Blood Red  #6C0F0F  : accent (CTA, états actifs, bande K2)
+   Alabastre  #E6ECE4  : texte
+   Noir       #111111  : surface (version « vitrine de nuit »)
+   Typo       : Helvetica uniquement (charte p.9)
+   Logo       : largeur mini 130 px en numérique (charte p.6)
+   ====================================================================== */
+:root{
+  /* couleurs de la charte */
+  --rouge:#6C0F0F;
+  --alabastre:#E6ECE4;
+  --noir:#111111;
+
+  /* dérivées (nuances des trois couleurs, hors charte stricte) */
+  --rouge-clair:#841414;      /* survol des boutons */
+  --rouge-lumiere:#C0322A;    /* le rouge de la charte vu sous la lumière : filets, chiffres (lisible sur le noir) */
+
+  /* rôles : version « vitrine de nuit » */
+  --surface:var(--noir);
+  --surface-2:#191918;
+  --surface-ph:#22211F;
+  --accent:var(--rouge);
+  --accent-fonce:var(--rouge-clair);
+  --accent-texte:#FFFFFF;
+  --filet:var(--rouge-lumiere);
+  --lien:var(--alabastre);
+  --texte:var(--alabastre);
+  --texte-2:rgba(230,236,228,.76);
+  --texte-3:rgba(230,236,228,.6);
+  --trait:rgba(230,236,228,.14);
+  --trait-fort:rgba(230,236,228,.28);
+  --sur-accent:var(--alabastre);
+
+  --sans:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sortie:cubic-bezier(.2,.7,.2,1);
+  --marge:clamp(20px,5vw,80px);
+  --section:clamp(72px,7vw,100px);
+
+  /* Monogramme : « 2K » en alternance avec une étoile, une rangée sur deux décalée (tuile 80×56) */
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='56'%3E%3Cg fill='%23E6ECE4' fill-opacity='.24'%3E%3Cg font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-weight='700' font-size='16' text-anchor='middle' letter-spacing='-.5'%3E%3Ctext x='20' y='24'%3E2K%3C/text%3E%3Ctext x='60' y='52'%3E2K%3C/text%3E%3C/g%3E%3Cpath d='M60 8L63 15L70 18L63 21L60 28L57 21L50 18L57 15Z'/%3E%3Cpath d='M20 36L23 43L30 46L23 49L20 56L17 49L10 46L17 43Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{font-family:var(--sans);font-size:17px;color:var(--texte);background:var(--surface);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--lien);text-underline-offset:3px;transition:color .15s var(--sortie)}
+a:hover{color:var(--accent-texte)}
+:focus-visible{outline:2px solid var(--alabastre);outline-offset:3px}
+/* titres : Marcellus (une seule graisse, jamais de gras) ; textes et boutons restent en Helvetica */
+@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:local("Marcellus"),local("Marcellus-Regular"),url(https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81VvoK.woff2) format("woff2")}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;font-synthesis:none;text-wrap:balance}
+h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;margin-bottom:48px}
+p{max-width:65ch}
+
+/* ---------- Bande K2 ---------- */
+.k2{overflow:hidden;white-space:nowrap;font-weight:700;font-size:1.25rem;line-height:1.4;color:var(--accent-texte);letter-spacing:-.02em;user-select:none}
+.k2-pied{font-size:1rem;color:rgba(230,236,228,.12)}
+.k2 span{display:inline-block}
+/* Haut de page : fine bande rouge qui défile lentement */
+.k2-haut{height:30px;line-height:30px;font-size:.8rem;letter-spacing:.35em;background:var(--rouge);color:rgba(230,236,228,.55)}
+.k2-haut span{animation:glisse 90s linear infinite}
+@keyframes glisse{to{transform:translateX(-50%)}}
+
+/* ---------- Bandeau monogramme (haut de page) ---------- */
+.monogramme{height:56px;background:var(--rouge) var(--motif) 0 0/80px 56px repeat;user-select:none}
+
+/* ---------- En-tête ---------- */
+.header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:32px;padding:14px var(--marge);background:rgba(17,17,17,.97);border-bottom:1px solid transparent;transition:border-color .2s var(--sortie),padding .2s var(--sortie)}
+.header.defile{border-bottom-color:var(--trait-fort);padding-block:8px}
+.header .logo img{transition:height .2s var(--sortie)}
+.header.defile .logo img{height:60px}
+.logo{display:block;line-height:0}
+.logo img{display:block;height:80px;width:auto} /* 218 px de large : bien au-dessus du minimum de 130 px */
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{position:relative;padding:10px 14px;color:var(--texte-2);text-decoration:none;font-size:1rem;font-weight:500}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--filet);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--sortie)}
+.nav a:hover,.nav a.actif{color:var(--texte)}
+.nav a:hover::after,.nav a.actif::after{transform:scaleX(1)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--trait-fort);background:transparent;cursor:pointer;place-items:center;align-content:center;gap:6px;transition:border-color .15s var(--sortie)}
+.menu-btn:hover{border-color:var(--filet)}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--texte);transition:transform .2s var(--sortie)}
+.header.menu-ouvert .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
+.header.menu-ouvert .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--accent);color:var(--sur-accent);text-decoration:none;border:0;font-family:inherit;cursor:pointer;font-weight:700;font-size:.95rem;letter-spacing:.02em;border-radius:0;transition:background-color .15s var(--sortie),color .15s var(--sortie),transform .1s var(--sortie)}
+.btn:hover{background:var(--accent-fonce);color:var(--sur-accent)}
+.btn:active{transform:scale(.97)}
+.btn-petit{min-height:44px;padding:0 20px;font-size:.9rem}
+.btn svg{width:20px;height:20px;fill:currentColor;margin-right:10px;flex:none}
+.lien-fleche{display:inline-flex;align-items:center;gap:8px;min-height:52px;font-weight:700;color:var(--texte);text-decoration:none}
+.lien-fleche span{transition:transform .15s var(--sortie)}
+.lien-fleche:hover{color:var(--accent-texte)}
+.lien-fleche:hover span{transform:translateX(4px)}
+
+/* ---------- Emplacements photos ---------- */
+.ph{background:var(--surface-ph) center/cover no-repeat;display:grid;place-items:center;text-align:center;color:var(--texte-3);font-size:.85rem}
+.ph.ok > figcaption,.ph.ok > span:not(.tuile-nom){display:none}
+.ph code{font-size:.8rem}
+
+/* ---------- 1. Vitrine de nuit : cinq niches éclairées, tapis rouge, puis le texte ---------- */
+.niches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 var(--marge);background:linear-gradient(var(--rouge),var(--rouge)) bottom/100% 64px no-repeat}
+.niche{display:flex;flex-direction:column;color:var(--alabastre);text-decoration:none;-webkit-user-select:none;user-select:none}
+.niche:hover{color:#fff}
+.niche-vue{position:relative;display:block;container-type:size;height:clamp(280px,50svh,620px);overflow:hidden;background:#0C0B0A url("images/niche.webp") center/100% 100% no-repeat}
+/* la lumière : un voile noir qui se lève niche par niche à l'ouverture, puis suit le survol */
+.niche-vue::after{content:"";position:absolute;inset:0;background:#0A0A0A;opacity:0;pointer-events:none;transition:opacity .5s var(--sortie)}
+.js .niche-vue::after{animation:allume .9s calc(.15s + var(--i) * .22s) both}
+@keyframes allume{0%{opacity:.86}18%{opacity:.4}30%{opacity:.7}100%{opacity:0}}
+/* objet posé sur la tablette : --h hauteur de l'image, --cx et --bas mesurés sur la vue centrale ; --lmax limite les objets larges quand la niche est étroite */
+.niche-objet{position:absolute;left:50%;top:var(--sol,91.5%);height:min(var(--h),var(--lmax,100cqh));width:auto;aspect-ratio:4/5;transform:translate(calc(var(--cx) * -100%),calc(var(--bas) * -100%));filter:brightness(.94) sepia(.1)}
+.niche-ombre{position:absolute;left:50%;top:var(--sol,91.5%);width:var(--ombre);height:5%;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.niche-nom{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 clamp(12px,1.6vw,24px);background:var(--rouge);font-size:1.05rem}
+.niche-nom span{transition:transform .2s var(--sortie)}
+.niche:focus-visible{outline-offset:-4px;z-index:1}
+.hero-texte{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);align-items:end;padding:clamp(24px,2.6vw,44px) var(--marge) var(--section)}
+.statut{font-size:.95rem;color:var(--texte-2);margin-bottom:16px}
+.statut b{font-weight:700;color:var(--texte)}
+.statut .ouvert::before,.statut .ferme::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.statut .ouvert::before{background:#4FB56C}
+.statut .ferme::before{background:var(--texte-3)}
+.hero h1{font-size:clamp(2rem,3.1vw,3.1rem);line-height:1.1;max-width:24ch}
+.hero-sous{font-size:1.05rem;color:var(--texte-2);max-width:44ch}
+.hero-actions{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-top:24px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.puce{font:inherit;font-size:.9rem;font-weight:500;min-height:40px;padding:0 16px;background:transparent;border:1px solid var(--trait-fort);color:var(--texte);cursor:pointer;transition:border-color .15s var(--sortie),color .15s var(--sortie),transform .1s var(--sortie)}
+.puce:hover{border-color:var(--filet);color:var(--accent-texte)}
+.puce:active{transform:scale(.97)}
+.preuves{display:flex;flex-wrap:wrap;gap:4px 32px;grid-column:1/-1;font-size:.95rem}
+.preuves a{display:inline-flex;align-items:center;min-height:44px;color:var(--texte-2);text-underline-offset:4px;text-decoration-color:var(--trait-fort)}
+.preuves a:hover{color:var(--accent-texte)}
+.etoiles{font-size:.9rem;color:var(--accent-texte);letter-spacing:2px;margin-left:6px;vertical-align:middle}
+.produit-photo img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- 2. Marques ---------- */
+.marques{background:var(--surface-2);padding:72px var(--marge)}
+.marques h2{margin:0 0 32px}
+.marques-phares{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+/* chaque marque est une carte aux angles coupés : la photo, puis le logo sur fond rouge */
+.marques-phares a{--c:16px;position:relative;display:block;background:var(--accent);color:var(--sur-accent);text-decoration:none;text-align:center;clip-path:var(--diamant);transition:background-color .25s var(--sortie),transform .25s var(--sortie)}
+.marque-photo{display:block;overflow:hidden;aspect-ratio:1;background:var(--surface-ph)}
+.marque-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--sortie)}
+.marque-logo{display:grid;place-items:center;height:88px;padding:12px 12px 4px}
+.marque-logo img{display:block;width:auto;max-width:86%;object-fit:contain;filter:brightness(0) invert(1)}
+.marque-voir{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 10px 10px;font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.marques-phares a:focus-visible{outline-offset:-6px}
+@media (hover:hover){
+  .marques-phares a:hover{background:#8a1616;transform:translateY(-4px)}
+  .marques-phares a:hover .marque-photo img{transform:scale(1.05)}
+}
+.marques-phares a:active{transform:scale(.97)}
+.marques-toutes{display:flex;width:fit-content;margin:32px 0 0}
+
+/* ---------- 3. Univers (bento) ---------- */
+.univers{padding:var(--section) var(--marge) 0}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,300px);gap:16px}
+.tuile{position:relative;border:0;font:inherit;cursor:pointer;place-items:end start;padding:20px;overflow:hidden;transition:filter .2s var(--sortie)}
+.tuile::before{content:"";position:absolute;inset:0;background:var(--fond) center/cover no-repeat;transition:transform .9s var(--sortie)}
+.tuile-nom{position:relative;z-index:1}
+.tuile:active{filter:brightness(.94)}
+.tuile-parfums{grid-column:span 2;grid-row:span 2}
+.tuile-lunettes,.tuile-bijoux{grid-row:span 2}
+.tuile-nom{background:var(--surface);padding:10px 16px;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--texte);text-align:left;display:flex;align-items:baseline;gap:10px}
+.tuile-parfums .tuile-nom{font-size:1.75rem}
+.tuile-nom small{font-weight:400;letter-spacing:0;font-size:.8rem;color:var(--texte-3);font-variant-numeric:tabular-nums}
+.tuile:hover .tuile-nom{color:var(--accent-texte)}
+
+/* ---------- 4. Catalogue ---------- */
+.catalogue{padding:var(--section) var(--marge)}
+.catalogue-tete{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 40px;margin-bottom:48px}
+.catalogue-tete h2{margin:0}
+.filtres{display:flex;flex-wrap:wrap;gap:0 24px}
+.filtres button{font:inherit;font-size:1rem;min-height:44px;padding:0 2px;background:none;border:0;border-bottom:2px solid transparent;color:var(--texte-2);cursor:pointer;transition:color .15s var(--sortie),border-color .15s var(--sortie)}
+.filtres button:hover{color:var(--texte)}
+.filtres button[aria-pressed="true"]{color:var(--accent-texte);border-color:var(--filet);font-weight:700}
+.filtres small{font-size:.75rem;color:var(--texte-3);font-variant-numeric:tabular-nums}
+.produits{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 24px}
+.produit-lien{display:block;color:inherit;text-decoration:none}
+.produit-photo{position:relative;overflow:hidden;aspect-ratio:4/5;margin-bottom:16px}
+.produit-photo img{position:absolute;inset:0;transition:transform .9s var(--sortie)}
+.produit-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--filet);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--sortie)}
+/* changement de filtre : sortie rapide, entrée en cascade */
+.produits{transition:opacity .18s ease-out}
+.produits.sort{opacity:0}
+.produit-lien:hover{color:inherit}
+.produit-marque{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--texte-3)}
+.produit h3{font-size:1.2rem;line-height:1.3;margin:4px 0 4px;transition:color .15s var(--sortie)}
+.produit-lien:hover h3{color:var(--accent-texte)}
+.produit h3::after{content:"\00a0\2192";position:absolute;opacity:0;transition:opacity .15s var(--sortie)}
+.produit-lien:hover h3::after{opacity:1}
+.produit{display:flex;flex-direction:column}.produit-lien{flex:1}
+.produit-desc{margin-top:6px;font-size:.9rem;line-height:1.5;color:var(--texte-2)}
+.voir-plus{margin:48px 0 0;display:flex}
+.voir-plus[hidden]{display:none}
+.produit-prix{color:var(--texte-2);font-variant-numeric:tabular-nums}
+.produit-cta{display:inline-block;margin-top:8px;font-size:.92rem;font-weight:700;color:var(--lien)}
+.produit-lien:hover .produit-cta{color:var(--accent-texte)}
+.vide{grid-column:1/-1;color:var(--texte-2)}
+.note{margin-top:64px;color:var(--texte-2)}
+
+/* ---------- 5. Commander ---------- */
+.commander{padding:var(--section) var(--marge);background:var(--surface-2)}
+.apropos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center;padding:var(--section) var(--marge)}
+.apropos-photo{margin:0;aspect-ratio:4/3;overflow:hidden}
+.apropos-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.apropos h2{font-size:clamp(1.8rem,2.6vw,2.4rem);margin-bottom:0}
+.apropos p{max-width:56ch;margin-top:20px;color:var(--texte-2)}
+.apropos p:first-of-type{margin-top:24px}
+.apropos .btn{margin-top:32px}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
+.etapes span{color:var(--filet)}
+.etapes h3{font-size:1.5rem;line-height:1.2;margin:0 0 8px}
+.etapes p{color:var(--texte-2);max-width:34ch}
+.tour{aspect-ratio:16/9}
+.tour iframe{width:100%;height:100%;border:0}
+
+/* ---------- 6. FAQ ---------- */
+.faq{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);padding:var(--section) var(--marge)}
+.faq-liste{border-top:1px solid var(--trait-fort)}
+.faq details{border-bottom:1px solid var(--trait-fort)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;font-size:1.1rem;font-weight:700;transition:color .15s var(--sortie)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.8rem;font-weight:400;line-height:1;color:var(--texte-2);transition:transform .2s var(--sortie)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--accent-texte)}
+.faq details p{padding:0 0 24px;color:var(--texte-2)}
+.faq-intro h2{margin-bottom:20px}
+.faq-intro p{color:var(--texte-2);margin-bottom:28px}
+
+/* ---------- 7. Contact ---------- */
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);padding:0 var(--marge) var(--section)}
+.contact h2{margin-bottom:24px}
+.adresse{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:32px}
+.contact dl{margin-top:48px;border-top:1px solid var(--trait)}
+.contact dt{font-size:.95rem;color:var(--texte-3);margin-top:20px}
+.contact dd{color:var(--texte-2);margin-top:4px}
+.map{min-height:480px;background:var(--surface-ph)}
+.map iframe{filter:invert(.9) hue-rotate(180deg) saturate(.5);width:100%;height:100%;border:0;display:block}
+
+/* ---------- Pied de page ---------- */
+.footer{border-top:1px solid var(--trait);background:var(--noir);color:rgba(230,236,228,.65)}
+.footer-logo{display:block;padding:48px var(--marge) 0;line-height:0}
+.footer-logo img{height:56px;width:auto}
+.footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:28px var(--marge);font-size:.9rem}
+.footer a{color:var(--alabastre)}
+
+/* ---------- WhatsApp ---------- */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:transform .15s var(--sortie),opacity .2s ease,visibility .2s}
+.wa-float:hover{transform:scale(1.05)}
+.wa-float:active{transform:scale(.95)}
+.wa-float.efface{opacity:0;visibility:hidden;pointer-events:none}
+/* dès que l'en-tête affiche son bouton WhatsApp, le bouton flottant fait double emploi */
+@media (min-width:421px){.wa-float{display:none}}
+.wa-float svg{width:28px;fill:#fff}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .produits{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1100px) and (min-width:861px){
+  .nav a[href="#faq"]{display:none}
+}
+@media (max-width:860px){
+  .header{gap:12px;padding:12px var(--marge)}
+  .header.defile{padding-block:8px}
+  .menu-btn{display:grid}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px var(--marge) 16px;background:var(--surface);border-bottom:1px solid var(--trait-fort)}
+  .header.menu-ouvert .nav{display:flex}
+  .nav a{min-height:52px;display:flex;align-items:center;padding:0;font-size:1.1rem;border-bottom:1px solid var(--trait)}
+  .nav a::after{display:none}
+  .btn-petit{margin-left:auto}
+  .hero-logo{width:auto;height:70%}
+  .logo img{height:56px} /* 152 px de large : ne pas descendre sous 48 px de haut (minimum de la charte : 130 px de large) */
+  .header.defile .logo img{height:52px}
+  .k2{font-size:1.1rem}
+  .k2-haut{height:24px;line-height:24px;font-size:.7rem}
+  .faq,.contact{grid-template-columns:minmax(0,1fr)}
+  .faq > *,.contact > *{min-width:0} /* sans ça, les rangées défilantes élargissent la page */
+  /* deux niches puis trois : les boutons doivent rester dans le premier écran */
+  .niches{grid-template-columns:repeat(6,minmax(0,1fr));padding:0;background:none}
+  .niche{grid-column:span 2}
+  .niche:nth-child(-n+2){grid-column:span 3}
+  .niche-vue{height:clamp(150px,23svh,260px)}
+  .niche-nom{height:44px;padding:0 var(--marge);font-size:.95rem}
+  .hero-texte{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:24px}
+  .marques{padding-block:48px}
+  .marques h2{margin-bottom:24px}
+  .marques-phares{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+  .marque-logo{height:64px;padding:8px 6px 2px}
+  .marque-logo img{max-width:82%;max-height:38px;height:auto}
+  .marque-voir{min-height:40px;padding:0 10px;font-size:.82rem}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;gap:12px}
+  .tuile{min-height:180px;padding:14px}
+  .tuile-parfums{grid-column:span 2;grid-row:auto;min-height:260px}
+  .tuile-nom,.tuile-parfums .tuile-nom{font-size:1.15rem;flex-wrap:wrap;gap:2px 8px}
+  .tuile-lunettes,.tuile-bijoux{grid-row:auto;min-height:240px}
+  .produits{grid-template-columns:1fr 1fr;gap:40px 16px}
+  .etapes{grid-template-columns:1fr;gap:28px}
+  .apropos{grid-template-columns:1fr}
+  .apropos-photo{margin-inline:calc(var(--marge) * -1)}
+  .map{min-height:320px}
+
+  /* ---- Confort mobile ---- */
+  :root{--section:64px}
+  html{scroll-padding-top:84px}
+  body{font-size:16px;overflow-x:clip}
+  h2{margin-bottom:32px}
+  .statut{margin-bottom:8px}
+  .hero h1{font-size:clamp(1.5rem,6.6vw,2.4rem);max-width:none}
+  .hero-sous{font-size:1rem;line-height:1.5}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:0;margin-top:14px}
+  .hero-actions .btn{min-height:56px;width:100%}
+  .lien-fleche{justify-content:center}
+  /* raccourcis : une rangée qui se fait défiler au pouce */
+  .puces{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--marge) * -1);padding-inline:var(--marge);scrollbar-width:none}
+  .puces::-webkit-scrollbar{display:none}
+  .puce{flex:none;min-height:44px;white-space:nowrap;scroll-snap-align:start}
+  /* catalogue : filtres sur une rangée défilante, sous le titre */
+  .catalogue-tete{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:32px}
+  .filtres{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--marge);margin-inline:calc(var(--marge) * -1);padding-inline:var(--marge);gap:0 22px;scrollbar-width:none;max-width:calc(100% + 2 * var(--marge))} /* sans max-width, la rangée élargit la page */
+  .filtres::-webkit-scrollbar{display:none}
+  .filtres button{flex:none;white-space:nowrap;scroll-snap-align:start}
+  .produit-cta{font-size:.85rem}
+  .note{margin-top:40px}
+  .faq summary{min-height:64px;font-size:1.02rem}
+  .contact dl{margin-top:32px}
+  .contact .btn{width:100%}
+  .contact dd a{display:inline-block;padding:6px 0}
+  .footer-in{padding-bottom:96px} /* dégage le bouton WhatsApp flottant */
+  .footer-logo{padding-top:32px}
+}
+@media (max-width:360px){
+  .header{gap:8px}
+  .btn-petit{padding:0 14px}
+}
+/* survols : seulement avec une vraie souris (au doigt, un survol reste « collé ») */
+@media (hover:hover) and (pointer:fine){
+  .niches:hover .niche:not(:hover) .niche-vue::after,.niches:has(:focus-visible) .niche:not(:focus-visible) .niche-vue::after{animation:none;opacity:.45}
+  .niche:hover .niche-vue::after{animation:none;opacity:0}
+  .niche:hover .niche-nom span{transform:translateX(4px)}
+  .tuile:hover::before,.produit-lien:hover .produit-photo img{transform:scale(1.045)}
+  .produit-lien:hover .produit-photo::after{transform:scaleX(1)}
+}
+
+/* ---------- Apparitions au défilement (classe js posée en tête : sans JS, rien n'est caché) ---------- */
+
+/* Guides : cartes sur l'accueil */
+.guides{padding:var(--section) var(--marge);background:var(--surface);color:var(--alabastre)}
+.guides h2{color:var(--alabastre)}
+.guides-liste{border-top:1px solid var(--trait-fort)}
+.guide{display:grid;grid-template-columns:140px minmax(0,1.2fr) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--trait);color:var(--texte);text-decoration:none}
+.guide:hover{color:var(--texte)}
+.guide h3{transition:color .15s var(--sortie)}
+.guide:hover h3{color:var(--accent-texte)}
+.guide h3{font-size:1.5rem;line-height:1.2}
+.guide p{color:var(--texte-2);font-size:.95rem}
+.js .guides-liste.courte>.guide:nth-child(n+4),html:not(.js) .guides-plus{display:none}
+.guides-plus{margin:32px 0 0;display:flex}
+.guides-plus[hidden]{display:none}
+.guide-cat{font-size:.95rem;color:var(--texte-3)}
+/* Pages guides */
+.article{padding:clamp(40px,6vw,72px) var(--marge) var(--section)}
+.article article{max-width:70ch}
+.fil{font-size:.85rem;color:var(--texte-3);margin-bottom:40px}
+.fil a{color:var(--texte-2)}
+.article-meta{font-size:.95rem;color:var(--texte-2);margin-bottom:16px}
+.article h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.04;margin-bottom:24px}
+.chapo{font-size:1.2rem;line-height:1.55;color:var(--texte-2);margin-bottom:56px}
+.article article h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:56px 0 18px}
+.article article p{margin-bottom:16px;color:var(--texte-2)}
+.article article ul{padding-left:1.1em;margin-bottom:16px}
+.article article li{margin-bottom:12px;color:var(--texte-2)}
+.article article li strong{color:var(--texte)}
+.encadre{margin-top:40px;padding:20px 24px;border-left:3px solid var(--filet);background:var(--surface-2);font-size:.95rem}
+.article-cta{margin-top:56px;padding:32px;background:var(--surface-2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.article-cta p{margin:0!important;max-width:40ch;color:var(--texte)!important;font-weight:500}
+.autres-guides{max-width:70ch;margin-top:72px;padding-top:40px;border-top:1px solid var(--trait-fort)}
+.autres-guides h2{font-size:1.4rem;margin-bottom:16px}
+.autres-guides ul{list-style:none;display:grid;gap:4px}
+.autres-guides a{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+@media (max-width:860px){
+  .guide{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .article-cta{padding:24px 20px}
+}
+
+/* Parcourir (accueil) et pages univers / marques */
+.parcourir{margin-top:40px;display:grid;gap:14px;font-size:.95rem}
+.parcourir p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.parcourir span{font-size:.95rem;color:var(--texte-3);min-width:96px}
+.parcourir a{display:inline-flex;min-height:44px;align-items:center}
+.page-univers{padding:clamp(40px,6vw,72px) var(--marge) var(--section)}
+.univers-tete{max-width:70ch;margin-bottom:64px}
+.univers-tete h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.04;margin-bottom:24px}
+.univers-tete .chapo{margin-bottom:28px}
+.univers-texte p{margin-bottom:16px;color:var(--texte-2)}
+.page-univers .article-cta{max-width:70ch}
+.page-univers .autres-guides h2{margin-top:32px}
+.page-univers .autres-guides h2:first-child{margin-top:0}
+.univers-adresse{margin-top:56px;font-size:.9rem;color:var(--texte-3)}
+.marques-sommaire{display:flex;flex-wrap:wrap;gap:6px 24px;margin:-24px 0 56px;font-size:.95rem}
+.marques-sommaire a{display:inline-flex;min-height:44px;align-items:center}
+.marques-groupe{padding:40px 0;border-top:1px solid var(--trait)}
+.marques-groupe h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:24px;display:flex;align-items:baseline;gap:14px}
+.marques-groupe h2 a{color:inherit;text-decoration:none}
+.marques-groupe h2 span{font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--texte-3);letter-spacing:.08em}
+.marques-liste{list-style:none;padding:0;margin:0;columns:4 200px;column-gap:32px}
+.marques-liste li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--trait);color:var(--texte-2)}
+.marques-liste a{color:var(--texte,#111);text-decoration:underline;text-underline-offset:3px}
+.marques-note{margin:-8px 0 20px;color:var(--texte-2);max-width:60ch}
+@media (max-width:860px){.parcourir span{min-width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ======================================================================
+   Panier (tiroir à droite) : sélection envoyée en un message WhatsApp
+   ====================================================================== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.panier-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:auto;padding:0;background:transparent;color:var(--texte);border:1px solid var(--trait-fort);cursor:pointer;transition:border-color .15s var(--sortie),color .15s var(--sortie)}
+.panier-btn:hover{border-color:var(--filet);color:var(--accent-texte)}
+.panier-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.panier-nb{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.panier-nb[hidden]{display:none}
+.panier-nb.bump{animation:panier-bump .35s var(--sortie)}
+@keyframes panier-bump{40%{transform:scale(1.35)}}
+.nav + .panier-btn{margin-left:0}
+
+.produit-ajout{margin-top:14px;width:100%;font-family:inherit;white-space:nowrap}
+
+.panier{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);max-width:100%;height:100%;max-height:100%;padding:0;border:0;background:var(--surface);color:var(--texte);display:none;flex-direction:column;overscroll-behavior:contain}
+.panier[open]{display:flex;animation:panier-entre .35s var(--sortie)}
+.panier::backdrop{background:rgba(0,0,0,.65);animation:panier-fond .35s var(--sortie)}
+@keyframes panier-entre{from{transform:translateX(100%)}}
+@keyframes panier-fond{from{opacity:0}}
+html.panier-ouvert{overflow:hidden}
+.panier-tete{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--trait)}
+.panier-tete h2{margin:0;font-size:1.25rem;}
+.panier-fermer{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--trait-fort);color:var(--texte);cursor:pointer}
+.panier-fermer:hover{border-color:var(--filet);color:var(--accent-texte)}
+.panier-fermer svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.panier-liste{flex:1;overflow-y:auto;list-style:none;margin:0;padding:8px 24px}
+.panier-article{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--trait)}
+.panier-photo{aspect-ratio:4/5;background:var(--surface-ph);overflow:hidden}
+.panier-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.panier-nom{font-weight:700;margin:2px 0}
+.panier-prix{font-size:.9rem;color:var(--texte-2);font-variant-numeric:tabular-nums}
+.panier-qte{display:inline-flex;align-items:center;margin-top:10px;border:1px solid var(--trait-fort)}
+.panier-qte button{width:40px;height:40px;padding:0;background:transparent;border:0;color:var(--texte);font-size:1.1rem;cursor:pointer}
+.panier-qte button:hover{color:var(--accent-texte)}
+.panier-qte span{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.panier-suppr{min-height:44px;margin-top:-10px;padding:0;background:none;border:0;color:var(--texte-3);font:inherit;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.panier-suppr:hover{color:var(--accent-texte)}
+.panier-vide{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--texte-2)}
+.panier-retour{font-weight:700;color:var(--lien)}
+.panier.est-vide .panier-vide{display:flex}
+.panier.est-vide .panier-liste,.panier.est-vide .panier-pied{display:none}
+.panier-pied{padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--trait);background:var(--surface-2)}
+.panier-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem}
+.panier-total[hidden]{display:none}
+.panier-total b{font-variant-numeric:tabular-nums}
+.panier-note{margin:8px 0 16px;font-size:.85rem;color:var(--texte-3)}
+.panier-envoyer.btn{width:100%;padding:0 10px;letter-spacing:0;white-space:nowrap}
+.panier-vider{display:block;min-height:40px;margin:8px auto 0;padding:0 12px;background:none;border:0;color:var(--texte-3);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.panier-vider:hover{color:var(--accent-texte)}
+@media (max-width:860px){
+  .panier-btn{margin-left:auto}
+  .panier-btn + .btn-petit{margin-left:0}
+}
+@media (max-width:420px){
+  .header .btn-petit.js-wa{display:none} /* le bouton WhatsApp flottant reste visible ; place pour le panier */
+}
+@media (prefers-reduced-motion:reduce){.panier[open],.panier::backdrop{animation:none}}
+
+/* ======================================================================
+   Catalogue : sous-collections, genre, tri — et fiches produit
+   ====================================================================== */
+.souscoll{display:grid;align-items:start;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:40px}
+.souscoll[hidden],.genres[hidden],.outils[hidden]{display:none}
+.sur-demande{grid-column:1/-1;padding:32px;background:var(--surface-2)}
+.sur-demande h3{font-size:1.35rem;line-height:1.25}
+.sur-demande p{margin:12px 0 24px;max-width:52ch;color:var(--texte-2)}
+.souscoll button{padding:0;border:0;background:none;font:inherit;color:var(--texte);text-align:left;cursor:pointer}
+.souscoll img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--surface-ph);outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s var(--sortie)}
+.souscoll span{display:block;margin-top:12px;font-weight:700;line-height:1.3}
+.souscoll small,.resultat{font-size:.85rem;font-weight:400;color:var(--texte-3);font-variant-numeric:tabular-nums}
+.souscoll button:hover span{color:var(--accent-texte)}
+.souscoll button[aria-pressed="true"] img{outline-color:var(--filet)}
+.souscoll button[aria-pressed="true"] span{color:var(--accent-texte)}
+.outils{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px 0;margin-bottom:32px;border-block:1px solid var(--trait)}
+.genres{display:flex;gap:8px}
+.genres button{min-height:44px;padding:0 16px;border:1px solid var(--trait-fort);background:transparent;color:var(--texte);font:inherit;font-size:.92rem;cursor:pointer;transition:background-color .15s var(--sortie),color .15s var(--sortie),border-color .15s var(--sortie)}
+.genres button:hover{border-color:var(--texte)}
+.genres button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+.resultat{margin:0}
+.filtre-marque{min-height:44px;padding:0 16px;border:1px solid var(--accent);background:var(--accent);color:var(--sur-accent);font:inherit;font-size:.92rem;cursor:pointer}
+.filtre-marque[hidden]{display:none}
+.tri{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--texte-2)}
+.tri select{min-height:44px;padding:0 10px;border:1px solid var(--trait-fort);border-radius:0;background:var(--surface);color:var(--texte);font:inherit}
+
+.fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.fiche-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--surface-ph)}
+.fiche-texte{position:sticky;top:112px}
+.fiche-texte h1{margin:6px 0 16px;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08}
+.fiche-desc{max-width:46ch;font-size:1.05rem;line-height:1.6;color:var(--texte-2)}
+.fiche-infos{margin:28px 0 0;border-top:1px solid var(--trait)}
+.fiche-infos div{display:grid;grid-template-columns:9.5em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.fiche-infos dt{color:var(--texte-3)}
+.fiche-infos dd{margin:0}
+.fiche-actions{display:grid;gap:12px;margin-top:32px}
+.fiche-actions .btn{width:100%;border:0;font-family:inherit;cursor:pointer}
+.fiche[hidden],.produit[hidden],.fiche-actions [hidden]{display:none}
+.fiche-avis{margin-top:20px;padding-left:12px;border-left:2px solid var(--rouge,#6C0F0F);font-size:1.05rem}
+.fiche-avis[hidden]{display:none}
+.fiche-retrait{margin-top:20px;font-size:.92rem;color:var(--texte-2)}
+.fiche-suite{margin-top:var(--section)}
+.fiche-suite h2{margin-bottom:32px}
+@media (max-width:860px){
+  .souscoll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(var(--marge) * -1);padding:5px var(--marge);max-width:calc(100% + 2 * var(--marge));margin-bottom:24px}
+  .souscoll::-webkit-scrollbar{display:none}
+  .souscoll button{flex:0 0 132px;scroll-snap-align:center}
+  .souscoll span{font-size:.92rem}
+  .outils{gap:12px 16px}
+  .genres{width:100%}
+  .genres button{flex:1;padding:0 6px}
+  .header .panier-btn{margin-left:auto}
+  .header .panier-btn + .btn-petit{display:none}
+  .fiche{grid-template-columns:1fr;gap:24px}
+  .fiche-texte{position:static}
+  /* barre d'achat toujours visible en bas de l'écran */
+  .fiche-actions{position:fixed;left:0;right:0;bottom:0;z-index:9;grid-template-columns:1fr auto;gap:8px;margin:0;padding:10px var(--marge) calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--trait-fort)}
+  .fiche-actions .btn{padding:0 8px;font-size:.82rem;letter-spacing:0;white-space:nowrap}
+  .fiche-actions .btn{padding:0 5px;font-size:.8rem}
+  .fiche-actions .long{display:none}
+  .page-fiche ~ .footer .footer-in{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .fiche-infos div{grid-template-columns:7.5em 1fr}
+}
+
+/* téléphone : niches plus basses, pour garder le bouton WhatsApp dans le premier écran */
+@media (max-width:600px){.niche-vue{height:clamp(100px,15svh,150px)}.niche-nom{height:40px;padding:0 14px}}
+/* le sélecteur * ne touche pas les pseudo-éléments : allumage coupé explicitement */
+@media (prefers-reduced-motion:reduce){.js .niche-vue::after{animation:none;transition:none}}
+
+/* =====================================================
+   Boutons : mêmes réactions partout
+   ===================================================== */
+/* une icône à gauche pèse moins qu'un texte : on resserre son côté pour que l'ensemble paraisse centré */
+.btn:not(.panier-envoyer):has(>svg:first-child){padding-left:22px}
+.genres button,.panier-btn,.panier-fermer,.panier-qte button,.menu-btn{transition:background-color .15s var(--sortie),color .15s var(--sortie),border-color .15s var(--sortie),transform .1s var(--sortie)}
+/* appui : léger enfoncement, plus discret sur les boutons larges */
+.genres button:active,.panier-btn:active,.panier-fermer:active,.panier-qte button:active,.menu-btn:active{transform:scale(.96)}
+
+/* ---------- Taille diamant ---------- */
+.btn,.produit-ajout,.marques-phares a{--diamant:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.btn,.produit-ajout{--c:10px;clip-path:var(--diamant)}
+.btn-petit{--c:8px}
+.btn:focus-visible,.produit-ajout:focus-visible{outline-offset:-6px} /* dedans : les angles coupés masqueraient un contour extérieur */
+.btn.btn-trait{background:#30302d;color:var(--texte);border:0}
+
+/* Les deux actions qui comptent, WhatsApp et « Demander le prix » : bouton en relief, qui s'enfonce à l'appui.
+   --haut et --bas : la face du bouton ; --tranche : son épaisseur ; --reflet : l'éclat qui le traverse */
+.btn:is(.js-wa,[href*="wa.me"],.panier-envoyer),.produit-ajout{--haut:#b01d1d;--bas:#7d1212;--tranche:#3d0707;--reflet:rgba(255,255,255,.38);
+  background:linear-gradient(110deg,transparent 35%,var(--reflet) 50%,transparent 65%) no-repeat 260% 0/45% 100%,linear-gradient(var(--haut),var(--bas));
+  color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -5px 0 var(--tranche);padding-bottom:5px;
+  transition:background-position .7s var(--sortie),box-shadow .1s,padding .1s,transform .1s var(--sortie),filter .15s}
+.produit-ajout,.fiche-actions .btn[href*="wa.me"]{--haut:#fff;--bas:#dfe5dc;--tranche:#97a092;--reflet:rgba(192,50,42,.3);color:var(--accent)}
+.produit-ajout{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 12px 5px;border:0;font-size:.95rem;font-weight:700;cursor:pointer}
+.fiche-actions .btn[href*="wa.me"]{gap:10px}
+.produit-ajout.fait{--haut:var(--accent);--bas:var(--accent);--tranche:#3d0707;color:var(--sur-accent)}
+@media (hover:hover){
+  .btn.btn-trait:hover{background:var(--texte);color:var(--surface)}
+  .btn:is(.js-wa,[href*="wa.me"],.panier-envoyer):hover,.produit-ajout:hover{background-position:-160% 0,0 0;filter:brightness(1.08)}
+}
+/* appui : la tranche disparaît, le bouton descend */
+.btn:is(.js-wa,[href*="wa.me"],.panier-envoyer):active,.produit-ajout:active{box-shadow:inset 0 3px 6px rgba(0,0,0,.45);padding-bottom:0;transform:translateY(3px)}
+.btn.btn-trait:active{background:var(--texte);color:var(--surface)}
+/* l'éclat passe trois fois sur le bouton principal de la page, puis s'arrête */
+@keyframes eclat{0%{background-position:260% 0,0 0}18%,100%{background-position:-160% 0,0 0}}
+.hero-actions .js-wa,.fiche-actions .btn[href*="wa.me"]{animation:eclat 4.5s 1.5s 3 var(--sortie)}
+@media (max-width:600px){.produit-ajout{gap:6px;padding:0 6px 5px;font-size:.88rem}}
+@media (max-width:860px){.fiche-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:8px}.fiche-avis:not([hidden])+.fiche-actions{grid-template-columns:1fr}}

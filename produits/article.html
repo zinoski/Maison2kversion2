@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | Maison 2K, Hydra</title>
+  <meta name="description" content="Article disponible à la boutique Maison 2K, Hydra, Alger.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="geo.region" content="DZ-16">
+  <meta name="geo.placename" content="Hydra, Alger">
+  <meta name="theme-color" content="#F3EFE7">
+  <link rel="icon" href="../images/logo-vertical-rouge.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../creme.css">
+</head>
+<body>
+  <header class="header" id="entete">
+    <a href="../index.html" class="logo" aria-label="Maison 2K, accueil">
+      <img src="../images/logo-horizontal-rouge-640.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="../index.html#catalogue">Catalogue</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../index.html#contact">Nous trouver</a>
+    </nav>
+    <a class="panier-btn" href="../index.html#panier" aria-label="Voir ma sélection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="panier-nb" id="panier-nb" hidden>0</span></a>
+    <a class="btn btn-petit" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+  <main class="page-univers page-fiche">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> <span aria-hidden="true">/</span> <a id="a-cat" href="../index.html#catalogue">Catalogue</a> <span aria-hidden="true">/</span> <span id="a-fil"></span></nav>
+    <div id="a-absent" hidden>
+      <h1>Cet article n'est pas disponible en ligne</h1>
+      <p class="fiche-desc">Il a peut-être été vendu. Écrivez-nous : nous vous dirons ce qui est disponible.</p>
+      <div class="fiche-actions"><a class="btn" href="../index.html#catalogue">Voir le catalogue</a></div>
+    </div>
+    <div class="fiche" id="a-fiche" hidden>
+      <div class="fiche-photo"><img id="a-photo" alt="" width="900" height="1125"></div>
+      <div class="fiche-texte">
+        <p class="produit-marque" id="a-marque"></p>
+        <h1 id="a-nom"></h1>
+        <p class="fiche-desc" id="a-desc"></p>
+        <div class="fiche-actions">
+          <a class="btn" id="a-prix" target="_blank" rel="noopener">Demander le prix</a>
+          <button type="button" class="btn btn-trait" id="ajout">Ajouter à ma sélection</button>
+        </div>
+        <p class="fiche-retrait">Retrait à la boutique, 47 Bd Mohamed Saïd Hamdine, Hydra, Alger.</p>
+        <p class="fiche-retrait">Visuel de mise en scène : l'article peut varier selon l'édition.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="k2 k2-pied" aria-hidden="true"></div>
+    <a href="../index.html" class="footer-logo" aria-label="Maison 2K, accueil"><img src="../images/logo-horizontal-rouge-640.png" alt="Maison 2K" width="152" height="56"></a>
+    <div class="footer-in">
+      <span>Maison 2K · Hydra, Alger · <a href="tel:+213559809072">0559 809 072</a></span>
+      <span>Site réalisé par <a href="https://3ddour.net" target="_blank" rel="noopener">3D DOUR</a></span>
+    </div>
+  </footer>
+<script>
+document.querySelectorAll('.k2').forEach(k => k.textContent = 'K2'.repeat(200));
+(function () {
+  const e = document.getElementById('entete'), b = document.getElementById('menu-btn');
+  b.addEventListener('click', () => { const o = e.classList.toggle('menu-ouvert'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); });
+  addEventListener('scroll', () => e.classList.toggle('defile', scrollY > 8), { passive: true });
+})();
+// Nombre d'articles dans « Ma sélection »
+addEventListener('pageshow', () => {
+  let l = []; try { l = JSON.parse(localStorage.getItem('maison2k-panier')) || []; } catch (e) {}
+  const n = l.reduce((s, i) => s + i.q, 0), nb = document.getElementById('panier-nb');
+  nb.textContent = n; nb.hidden = !n;
+});
+</script>
+<script src="../retires.js"></script>
+<script src="../nouveautes.js"></script>
+<script>
+(async function () {
+  const id = new URLSearchParams(location.search).get('id'), $ = i => document.getElementById(i);
+  const CATS = {"parfums": "Parfums", "montres": "Montres", "lunettes": "Lunettes", "bijoux": "Bijoux", "sacs": "Sacs et bagagerie"};
+  function montrer(p) {
+    const n = [p.marque, p.nom].filter(Boolean).join(' ');
+    document.title = n + ' | Maison 2K, Hydra';
+    $('a-cat').textContent = CATS[p.cat]; $('a-cat').href = '../index.html?cat=' + p.cat + '#catalogue';
+    $('a-fil').textContent = $('a-nom').textContent = p.nom;
+    $('a-marque').textContent = p.marque; $('a-marque').hidden = !p.marque;
+    $('a-desc').textContent = p.desc; $('a-desc').hidden = !p.desc;
+    if ($('a-photo').src !== p.photo) $('a-photo').src = p.photo;
+    $('a-photo').alt = n + ' en vente chez Maison 2K, Hydra';
+    $('a-prix').href = 'https://wa.me/213559809072?text=' + encodeURIComponent('Bonjour Maison 2K, cet article est-il disponible, et à quel prix ? ' + n);
+    $('ajout').dataset.cle = [p.cat, p.marque, p.nom].join('|');
+    $('a-fiche').hidden = false; $('a-absent').hidden = true;
+  }
+  const connu = Nouveautes.lire().find(p => p.distant === id);
+  if (connu) montrer(connu);
+  const l = await Nouveautes.charger(), p = l && l.find(p => p.distant === id);
+  if (p) montrer(p);
+  else if (l || !connu) { $('a-fiche').hidden = true; $('a-absent').hidden = false; }   // retiré du site, ou base injoignable à la première visite
+})();
+</script>
+<script>
+// Même sélection que l'accueil (localStorage)
+(function () {
+  const CLE = 'maison2k-panier', b = document.getElementById('ajout'), nb = document.getElementById('panier-nb');
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { return []; } };
+  const compter = () => { const n = lire().reduce((s, i) => s + i.q, 0); nb.textContent = n; nb.hidden = !n; };
+  b.addEventListener('click', () => {
+    if (b.dataset.fait) { location.href = '../index.html#panier'; return; }
+    const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
+    if (!it) l.push({ cle: b.dataset.cle, q: 1 });
+    try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
+    compter(); b.dataset.fait = 1; b.textContent = 'Voir ma sélection';
+  });
+  addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter à ma sélection'; });
+})();
+</script>
+</body>
+</html>
