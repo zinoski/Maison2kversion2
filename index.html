@@ -341,6 +341,7 @@
 
 <script src="nouveautes.js"></script>
 <script src="retires.js"></script>
+<script src="stock.js"></script>
 <script>
 // ======================================================================
 // RÉGLAGES — à modifier ici
@@ -617,6 +618,7 @@ function afficher(anime) {
       <button type="button" class="produit-ajout" aria-haspopup="dialog" data-cle="${esc(cleProduit(p))}">${libelle(p)}</button>
     </article>`).join('') || (compte(etat.cat) ? '<p class="vide">Aucun article ne correspond à ces filtres.</p>' : surDemande());
   Panier.marquer();
+  Stock.appliquer();
   chargerPhotos(grille);
 }
 
@@ -634,6 +636,7 @@ const Panier = (() => {
   const annonce = document.getElementById('panier-annonce');
   const nomDe = p => [p.marque, p.nom].filter(ok).join(' ') || LIBELLES[p.cat] || 'Article';
   const prixDe = p => { const n = parseInt(String(p.prix).replace(/\D/g, ''), 10); return isNaN(n) ? null : n; };
+  const avecStock = (p, prix) => { const m = Stock.mot(p.distant || slug(p)); return m ? `${m}, ${prix[0].toLowerCase()}${prix.slice(1)}` : prix; };
   const da = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' DA';
   let items = [];
   try { items = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { items = []; }
@@ -670,7 +673,7 @@ const Panier = (() => {
         <div class="panier-infos">
           ${ok(p.marque) && ok(p.nom) ? `<p class="produit-marque">${esc(p.marque)}</p>` : ''}
           <p class="panier-nom">${esc(ok(p.nom) ? p.nom : nom)}</p>
-          <p class="panier-prix">${px !== null ? da(px * it.q) : 'Prix sur demande'}</p>
+          <p class="panier-prix">${avecStock(p, px !== null ? da(px * it.q) : 'Prix sur demande')}</p>
           <div class="panier-qte">
             <button type="button" data-act="moins" data-cle="${esc(it.cle)}" aria-label="Retirer un ${esc(nom)}">−</button>
             <span aria-label="Quantité">${it.q}</span>
@@ -863,6 +866,7 @@ Promise.all([Nouveautes.charger(), Retires.charger()]).then(([ajouts, retires]) 
   VISIBLES.splice(0, VISIBLES.length, ...l.filter(p => p.photo));
   nombres(); Panier.revoir(); lireAdresse(); afficher();
 });
+Stock.charger().then(r => { if (r) { Stock.appliquer(); Panier.revoir(); } });   // le mot « Disponible », « Sur commande » ou « Épuisé », noté dans le CRM
 if (location.hash === '#panier') Panier.ouvrir();   // « Voir ma sélection » depuis une fiche
 document.querySelectorAll('.k2').forEach(k => k.innerHTML = '<span>' + 'K2'.repeat(200) + '</span>');
 document.getElementById('guides-plus').addEventListener('click', e => {

@@ -191,10 +191,10 @@ p{max-width:65ch}
 .produit-marque{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--texte-3)}
 .produit h3{font-size:1.2rem;line-height:1.3;margin:4px 0 4px;transition:color .15s var(--sortie)}
 @media (hover:hover){.produit-lien:hover h3{color:var(--accent-texte)}}
-.produit h3::after{content:"\00a0\2192";position:absolute;opacity:0;transition:opacity .15s var(--sortie)}
-@media (hover:hover){.produit-lien:hover h3::after{opacity:1}}
+@media (hover:hover){.produit h3::after{content:"\00a0\2192";position:absolute;opacity:0;transition:opacity .15s var(--sortie)}.produit-lien:hover h3::after{opacity:1}}   /* absente au doigt : après un nom long, elle élargissait la page */
 .produit{display:flex;flex-direction:column}.produit-lien{flex:1}
 .produit-desc{margin-top:6px;font-size:.9rem;line-height:1.5;color:var(--texte-2)}
+.stock{margin-top:10px;font-size:.95rem;color:var(--texte)}   /* mot noté dans le CRM (stock.js) */
 .voir-plus{margin:48px 0 0;display:flex}
 .voir-plus[hidden]{display:none}
 .produit-prix{color:var(--texte-2);font-variant-numeric:tabular-nums}
@@ -505,6 +505,8 @@ html.panier-ouvert{overflow:hidden}
 .fiche-texte{position:sticky;top:112px}
 .fiche-texte h1{margin:6px 0 16px;font-size:clamp(2rem,3.4vw,3rem);line-height:1.08}
 .fiche-desc{max-width:46ch;font-size:1.05rem;line-height:1.6;color:var(--texte-2)}
+.fiche-texte .stock{margin:-6px 0 16px;font-size:1.05rem}
+.fiche-texte:has(.fiche-avis:not([hidden])) .stock{display:none}   /* retiré du site : « n'est plus disponible » suffit */
 .fiche-infos{margin:28px 0 0;border-top:1px solid var(--trait)}
 .fiche-infos div{display:grid;grid-template-columns:9.5em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
 .fiche-infos dt{color:var(--texte-3)}
