@@ -23,5 +23,34 @@ const Nouveautes = (() => {
       return propre(l);
     } catch (e) { return null; } finally { clearTimeout(minuteur); }
   }
+  // Pages univers et marques : ces articles passent en tête de la grille (l'accueil a sa propre liste, voir index.html)
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const carte = a => `<article class="produit" data-crm><a class="produit-lien" href="../produits/article.html?id=${a.distant}"><div class="ph produit-photo"><img src="${esc(a.photo)}" alt="${esc([a.marque, a.nom].filter(Boolean).join(' '))} en vente chez Maison 2K, Hydra" loading="lazy" decoding="async"></div>${a.marque ? `<p class="produit-marque">${esc(a.marque)}</p>` : ''}<h3>${esc(a.nom)}</h3>${a.desc ? `<p class="produit-desc">${esc(a.desc)}</p>` : ''}</a></article>`;
+  function appliquer(l) {
+    const grille = document.querySelector('.produits[data-cat]');
+    if (grille) {
+      const { cat, marque } = grille.dataset, texte = (c, s) => { const x = c.querySelector(s); return x ? x.textContent : ''; };
+      grille.querySelectorAll('[data-crm]').forEach(c => c.remove());
+      const deja = new Set([...grille.querySelectorAll('.produit')].map(c => texte(c, '.produit-marque') + '|' + texte(c, 'h3')));   // déjà au catalogue : une seule carte
+      grille.insertAdjacentHTML('afterbegin', l.filter(a => a.cat === cat && (!marque || a.marque === marque) && !deja.has(a.marque + '|' + a.nom) && deja.add(a.marque + '|' + a.nom)).map(carte).join(''));
+      if (typeof Stock !== 'undefined') Stock.appliquer();
+      // longue liste : 24 cartes, puis un bouton ; « ?tout » dans l'adresse garde la liste ouverte au retour d'une fiche
+      if (grille.children.length > 32 && location.search !== '?tout' && !grille.classList.contains('abregee')) {
+        grille.classList.add('abregee');
+        grille.insertAdjacentHTML('afterend', '<p class="voir-tout"><button type="button" class="btn btn-trait">Voir toute la liste</button></p>');
+        grille.nextElementSibling.firstChild.addEventListener('click', e => {
+          grille.classList.remove('abregee'); e.target.parentElement.remove(); history.replaceState(null, '', '?tout');
+          grille.children[24].querySelector('a').focus({ preventScroll: true });
+        });
+      }
+    }
+    // liste des marques : une marque sans photo jusque-là mène maintenant à ses articles
+    document.querySelectorAll('.marques-groupe[data-cat] .a-demander').forEach(x => {
+      const cat = x.closest('[data-cat]').dataset.cat, marque = x.textContent;
+      if (!l.some(a => a.cat === cat && a.marque === marque)) return;
+      x.className = ''; x.removeAttribute('target'); x.href = `../index.html?${new URLSearchParams({ cat, marque })}#catalogue`;
+    });
+  }
+  if (document.querySelector('.produits[data-cat], .marques-groupe[data-cat]')) { appliquer(lire()); charger().then(l => l && appliquer(l)); }
   return { lire, charger };
 })();
